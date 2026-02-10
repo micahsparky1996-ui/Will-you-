@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>For Emily 💜💖</title>
+<style>
+body {
+  background: linear-gradient(135deg, #c084fc, #f9a8d4);
+  font-family: Arial, Helvetica, sans-serif;
+  text-align: center;
+  margin: 0;
+  padding: 0;
+  color: white;
+}
+.container {
+  margin-top: 8%;
+}
+h1 {
+  font-size: 3em;
+  text-shadow: 2px 2px 6px rgba(0,0,0,0.2);
+}
+p {
+  font-size: 1.3em;
+}
+button {
+  padding: 15px 25px;
+  font-size: 18px;
+  margin: 10px;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+}
+#yesBtn {
+  background-color: #ec4899;
+  color: white;
+}
+#noBtn {
+  background-color: #ffffff;
+  color: #ec4899;
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.hidden {
+  display: none;
+}
+.heart {
+  font-size: 90px;
+  animation: pulse 1.5s infinite;
+}
+#countdown {
+  font-size: 1.6em;
+  margin-top: 15px;
+  font-weight: bold;
+}
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+.music {
+  margin-top: 20px;
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Music -->
+  <div class="music">
+    <iframe width="0" height="0" 
+      src="https://www.youtube.com/embed/tPqL-1aSbn0?autoplay=1&loop=1&playlist=tPqL-1aSbn0"
+      frameborder="0" allow="autoplay">
+    </iframe>
+  </div>
+
+  <div id="question">
+    <h1>Emily, Will You Be My Valentine? 💜💖</h1>
+    <p>You are my favorite person, my happiest place, and my forever.</p>
+
+    <div id="countdown"></div>
+
+    <button id="yesBtn" onclick="sayYes()">Yes</button>
+    <button id="noBtn">No</button>
+  </div>
+
+  <div id="answer" class="hidden">
+    <div class="heart">💖</div>
+    <h1>Best Day Ever!!!</h1>
+    <p>Forever and ever, amen 🤠💜</p>
+  </div>
+</div>
+
+<script>
+function sayYes() {
+  document.getElementById('question').classList.add('hidden');
+  document.getElementById('answer').classList.remove('hidden');
+}
+
+// Disable the No button completely
+const noBtn = document.getElementById('noBtn');
+noBtn.addEventListener('click', function(e) {
+  e.preventDefault();
+  alert("Silly Emily… only YES works 💖");
+});
+
+// Countdown to Valentine's Day
+function updateCountdown() {
+  const valentines = new Date('February 14, 2026 00:00:00').getTime();
+  const now = new Date().getTime();
+  const distance = valentines - now;
+
+  const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+  const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+  const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+  document.getElementById('countdown').innerHTML =
+    "Countdown to our Valentine’s Day: " + days + "d " + hours + "h " + minutes + "m " + seconds + "s";
+}
+
+setInterval(updateCountdown, 1000);
+updateCountdown();
+</script>
+</body>
+</html>
